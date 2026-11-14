@@ -18,7 +18,7 @@ from .helpers.validation import validate_song, validate_file, error_response
 
 # inherit session to begin to make Database Calls!
 from backend.db.db import SessionDep
-from backend.db.db.db_helpers.insert import add_song
+from backend.db.db_helpers.insert import add_song
 
 
 
@@ -40,19 +40,19 @@ artist_cover: UploadFile | None = None,):
 	song = Song(**song_metadata.model_dump(), file_path="")
 	
 	# Validate Song intially
-	response = validate_song(song)
+	response = validate_song(song, session)
 	
 	# Return if Song Validation and Matching Fail
 	if response.status_code != 200:
 		return error_response(response)
 		
 	# Validate song file
-	response = validate_file(song_file)
+	response = validate_file(song_file, session)
 	if response.status_code != 200:
 		return error_response(response)
 	
 	# add song into database
-	response = add_song(song)
+	response = add_song(song, session)
 	if response.status_code != 200:
 		return error_response(response)
 	

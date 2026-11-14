@@ -1,12 +1,14 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from sqlmodel import SQLModel, Field 
-from sqlalchemy import UniqueConstraint
+from sqlalchemy import UniqueConstraint, String
 from uuid import uuid4, UUID
 
 class Song_Metadata(SQLModel):
-	title: str = Field(index=True)
-	artist: str = Field(index=True)
-	album: str = Field(index=True)
+	model_config = ConfigDict(str_strip_whitespace=True, validate_assigment=True)
+	
+	title: str = Field(sa_type=String(collation="NOCASE"), index=True)
+	artist: str = Field(sa_type=String(collation="NOCASE"), index=True)
+	album: str = Field(sa_type=String(collation="NOCASE"), index=True)
 	year: int | None
 	genre: str | None
 	

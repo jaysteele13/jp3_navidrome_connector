@@ -109,7 +109,12 @@ SELECT * from table_name -> you get the gist fam
 DROP TABLE table_name -> you know
 ```
 
+To make database more easy to view on my PI I downloaded rainfrog:
 
+Run this command to view this tui:
 
+```sh
+rainfrog -u sqlite:////home/jay/Documents/databases/db.db
+```
 
 

@@ -6,6 +6,7 @@ from sqlalchemy.exc import DataError, IntegrityError, OperationalError, SQLAlche
 # Import Database Failure Codes:
 from utils.constants import DUPLICATE_ENTRY_RESP, GENERIC_DB_ERROR, INVALID_VALUES_RESP, DATABASE_UNAVAILABLE_RESP
 
+# Add Song with built in Validation SQLAlchemy codes
 def add_song(song: Song, session: SessionDep) -> ErrorResponse:
 	try:
 		session.add(song)
@@ -16,15 +17,15 @@ def add_song(song: Song, session: SessionDep) -> ErrorResponse:
 	except IntegrityError:
 		session.rollback()
 		# Have Standardised Error Codes
-		return ErrorResponse(DUPLICATE_ENTRY_RESP)
+		return DUPLICATE_ENTRY_RESP
 	except DataError:
 		session.rollback()
-		return ErrorResponse(INVALID_VALUES_RESP)
+		return INVALID_VALUES_RESP
 		
 	except OperationalError:
 		session.rollback()
-		return ErrorResponse(DATABASE_UNAVAILABLE_RESP)
+		return DATABASE_UNAVAILABLE_RESP
 	except SQLAlchemyError:
 		session.rollback()
-		return ErrorResponse(GENERIC_DB_ERROR)
+		return GENERIC_DB_ERROR
 
