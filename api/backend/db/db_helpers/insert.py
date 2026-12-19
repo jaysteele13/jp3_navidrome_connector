@@ -7,7 +7,7 @@ from sqlalchemy.exc import DataError, IntegrityError, OperationalError, SQLAlche
 from utils.constants import DUPLICATE_ENTRY_RESP, GENERIC_DB_ERROR, INVALID_VALUES_RESP, DATABASE_UNAVAILABLE_RESP
 
 # Add Song with built in Validation SQLAlchemy codes
-def add_song(song: Song, session: SessionDep) -> ErrorResponse:
+def add_song_to_db(song: Song, session: SessionDep) -> ErrorResponse:
 	try:
 		session.add(song)
 		session.commit()

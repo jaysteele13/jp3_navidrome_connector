@@ -9,6 +9,7 @@ from sqlalchemy import select
 import re
 
 from utils.constants import INVALID_VALUES_RESP, DUPLICATE_ENTRY_RESP, ALLOWED_FILE_TYPES
+from utils.util import get_filename_extension
 
 
 def _duplicate_song(song: Song, session: SessionDep):
@@ -53,10 +54,10 @@ def validate_song(song: Song, session: SessionDep) -> ErrorResponse:
 
 def validate_file(song_file: UploadFile, session: SessionDep) -> ErrorResponse:
 	
-	match = re.search(r"\.([^./\\]+)$", song_file.filename) # get last bullt point for file extension	filename_ext = re.search(r"\.([^./\\]+)$", song_file.filename) # get last bullt point for file extension
+	match = get_filename_extension(song_file.filename)
 	if match is None:
 		return ErrorResponse(reason=f"No file extension was found for file: {song_file.filename}")
-	filename_ext = match.group(1)
+	filename_ext = match.group()
 		
 	if filename_ext not in ALLOWED_FILE_TYPES:
 		return ErrorResponse(reason=f"Unsupported file type: {filename_ext}", status_code=415)

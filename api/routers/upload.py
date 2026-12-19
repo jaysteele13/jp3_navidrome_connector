@@ -13,12 +13,13 @@ from utils.classes import Song_Metadata, Song, ErrorResponse
 
 # Get Helper Class
 from .helpers.validation import validate_song, validate_file, error_response
+from .helpers.migrate import add_song_to_server
 
 
 
 # inherit session to begin to make Database Calls!
 from backend.db.db import SessionDep
-from backend.db.db_helpers.insert import add_song
+from backend.db.db_helpers.insert import add_song_to_db
 
 
 
@@ -52,10 +53,17 @@ artist_cover: UploadFile | None = None,):
 		return error_response(response)
 	
 	# add song into database
-	response = add_song(song, session)
-	if response.status_code != 200:
-		return error_response(response)
+	response_from_db = add_song_to_db(song, session)
 	
+	
+	# Both moving song to server and adding to the database must be in sync we should abort both if this fails
+	if response_from_db.status_code != 200:
+		return error_response(response_from_db)
+		
+	
+	response_from_server = add_song_to_server(song, song_file)
+	if response_from_server.status_code != 200:
+		return error_response(response_from_server)
 	
 	
 

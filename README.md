@@ -34,6 +34,7 @@ config path will be: "/media/music"
 
 port will be running on: 4533
 
+I am using Tailscale so I will have a seperate port to connect to navidrome.
 ---
 
 ## Tagging with Navidrome
