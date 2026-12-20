@@ -34,6 +34,7 @@ config path will be: "/media/music"
 
 port will be running on: 4533
 
+I am using Tailscale so I will have a seperate port to connect to navidrome.
 ---
 
 ## Tagging with Navidrome
@@ -98,6 +99,23 @@ This API needs to a way to have:
 - Have good error handling if anything goes wrong in this process
 
 
+### How to View Databse Locally
+Inspect where the db lives locally. for me this is in `Documents/databases/db.db` good name I know. I configured this in constants.py.
+Simply run `sqlite3 db_path`
 
+Here are some simple commands:
+```SQL
+.tables -> shows all tables
+SELECT * from table_name -> you get the gist fam
+DROP TABLE table_name -> you know
+```
+
+To make database more easy to view on my PI I downloaded rainfrog:
+
+Run this command to view this tui:
+
+```sh
+rainfrog -u sqlite:////home/jay/Documents/databases/db.db
+```
 
 
